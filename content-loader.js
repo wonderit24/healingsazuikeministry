@@ -201,7 +201,7 @@ function applyArticles(data) {
       try { if (navigator.share) await navigator.share({ title: document.title, url: location.href }); else { await navigator.clipboard.writeText(location.href); event.currentTarget.textContent = 'Link copied'; } } catch (error) { if (error.name !== 'AbortError') event.currentTarget.textContent = 'Copy the page URL to share'; }
     });
   }
-  const homeSection = [...document.querySelectorAll('.page-home .section-wrap')].find((section) => section.textContent.includes('Latest articles & teachings'));
+  const homeSection = [...document.querySelectorAll('.page-home .section-wrap')].find((section) => section.textContent.includes('Latest articles'));
   if (homeSection) {
     const featured = [...articles].sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0)).filter((item) => item.featured).slice(0, 3);
     const latest = featured.length ? featured : [...articles].sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0)).slice(0, 3);
