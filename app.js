@@ -282,7 +282,7 @@ newsletterForm.addEventListener('submit', async (event) => {
     newsletterForm.reset();
     feedback.textContent = 'You’re subscribed. Thank you for joining us.';
   } catch (error) {
-    feedback.textContent = 'Newsletter sign-up is awaiting its email-service setup. Please check back soon.';
+    feedback.innerHTML = 'Online sign-up is temporarily unavailable. To request updates, email <a href="mailto:healingseazuike@gmail.com">healingseazuike@gmail.com</a>.';
   } finally {
     submit.disabled = false;
   }

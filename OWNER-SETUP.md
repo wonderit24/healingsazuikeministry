@@ -1,48 +1,42 @@
-# HEAM website: owner setup still required
+# HEAM website owner setup
 
-The public pages and server endpoints are in the repository. Connect the services below in the **Vercel project’s Environment Variables** (Production and Preview) before announcing enquiry or newsletter sign-up as live.
+The public site is hosted from the `main` branch of `wonderit24/healingsazuikeministry`. Vercel deploys the repository root; leave the Build Command blank. `vercel.json` serves the static pages and the server functions in `api/`.
 
-## Contact, speaking and partnership forms
+## Enquiry forms
 
-The `/api/enquiry` Vercel Function sends the contact, invitation and partnership forms through Resend. Configure:
+Contact, speaking and partnership forms submit to `/api/enquiry`. To deliver submissions to Healings, add these Vercel environment variables in Production and Preview:
 
-- `RESEND_API_KEY` — a private Resend API key. Keep it in Vercel; never add it to website JavaScript or commit it to GitHub.
-- `HEAM_CONTACT_EMAIL` — the owner-approved inbox that should receive enquiries.
-- `HEAM_FROM_EMAIL` — a sender address on a domain verified in Resend.
+- `RESEND_API_KEY`: private Resend API key. Keep it in Vercel; never commit it.
+- `HEAM_CONTACT_EMAIL`: `healingseazuike@gmail.com`.
+- `HEAM_FROM_EMAIL`: sender address on a domain verified in Resend.
 
-If these are not configured, the forms explain that they are unavailable and link to the existing official Linktree contact page.
+Until the email service is connected, the forms offer the public email and official Linktree as fallbacks.
 
 ## Newsletter
 
-The `/api/newsletter` Function adds consenting subscribers to a Resend audience. Configure:
+Newsletter subscriptions submit to `/api/newsletter`. Set `RESEND_API_KEY` and `RESEND_AUDIENCE_ID` in Vercel. Visitors can request removal from the list by emailing `healingseazuike@gmail.com`; process these requests in the Resend audience before sending updates.
 
-- `RESEND_API_KEY` — the private API key above.
-- `RESEND_AUDIENCE_ID` — the audience where newsletter subscriptions should be stored.
+## MENTORSHIP responder access
 
-The signup form asks visitors to consent and explains that they can unsubscribe. Configure a real unsubscribe process before sending any newsletters.
+The public website uses the Google Forms responder URL from `mentorshipFormUrl` in `content/site.json`. The supplied `/edit` URL is for form owners. In Google Forms, enable responder access for the intended applicants, copy the responder URL ending in `/viewform`, and update `mentorshipFormUrl` if Google gives a different URL. The site cannot change Google account permissions.
 
-## Administrator and content editing
+## Secure content editing
 
-The website includes a Decap CMS editor at `/admin/`. The owner must connect it to an authenticated Decap Turbo site before anyone can sign in. Keep the CMS site ID in the configuration, and never put a GitHub token, OAuth client secret or other private service secret in public website files.
+The site includes a Decap CMS editor at `/admin/`, but the owner must connect it to an authenticated Decap Turbo site before editors can sign in:
 
-1. Create a Decap Turbo site and connect the GitHub repository `wonderit24/healingsazuikeministry` on the `main` branch.
-2. In Decap Turbo, allow the production admin URL `https://healingsazuikeministry.vercel.app/admin/` and assign access only to named editors.
-3. Copy the Turbo site ID from the site overview into `backend.turbo_site_id` in `admin/config.yml`, replacing `SET_AFTER_OWNER_SETUP`, then commit and push that change.
-4. Open `/admin/` on the deployed site and sign in through the authorised provider. The editor manages site copy, additional pages, books and resources, articles, events, media, testimonials, ministries and platforms.
-5. Editors can save drafts and publish through the editorial workflow. Uploaded images are stored in `public/images/uploads/`; GitHub commits trigger Vercel deployments.
+1. Create a Decap Turbo site and connect `wonderit24/healingsazuikeministry` on the `main` branch.
+2. Allow `https://healingsazuikeministry.vercel.app/admin/` and assign access only to named editors.
+3. Replace `SET_AFTER_OWNER_SETUP` in `admin/config.yml` with the Turbo site ID, then commit and push the change.
+4. Sign in at `/admin/`. CMS changes are committed to GitHub and published through Vercel deployments.
 
-The owner must complete this account connection; the repository does not contain the owner�s Decap Turbo site ID or login approval. Keep GitHub backups enabled and review edits before publishing.
-## Owner-approved material still needed
+Do not put GitHub tokens, OAuth secrets or service keys in public files. Keep repository backups enabled and review edits before publishing.
 
-- A fuller personal biography and approved vision/mission wording, if different from the supplied brief.
-- The owner’s preferred contact email and public phone number.
-- Confirmed book publication status, descriptions, audiences, covers and direct purchase URLs for each title.
-- Approved articles and publication dates, video/podcast links, and any media appearance history.
-- Event dates, venues, registration links and approved event photographs/highlights.
-- Testimonial text, names/attributions and explicit approval to publish each one.
-- Downloadable devotionals, study guides, annual reading plan, monthly themes and other free resource files.
-- Final approval of the professional profile and downloadable press photographs.
+## Materials still needed
 
-## Vercel project settings
+- Book cover files, final publication descriptions and direct product links for titles sold online. Current shop links open the general Streams Selar store.
+- Approved articles, video and podcast links, and media appearance details.
+- Confirmed event dates, venues, registration links and approved photographs or highlights.
+- Testimonial text, attributions and permission to publish.
+- Downloadable resources and any final profile edits.
 
-Use the repository root as the project root. The project is static HTML/CSS/JavaScript with Vercel Functions in `api/`. Keep the Build Command blank; `vercel.json` sets the static output to the root so `index.html` remains the deployment homepage even though `public/images/` exists.
+Books and written resources are listed under Streams Enterprises. Shape Space, Streams Bible Toons and Teens Memo are listed under Utterance Studio. Faith and Fire Conference is published as a TANM programme; Teens Camp Meeting, Fire in His Bones and School Convergence are HEAM conferences.
