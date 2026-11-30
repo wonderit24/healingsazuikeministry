@@ -21,9 +21,15 @@
   color: var(--navy);
   font-size: 8px;
   font-weight: 600;
-  letter-spacing: .1em;
+  letter-spacing: .045em;
   line-height: 1.5;
   white-space: nowrap;
+}
+
+.hero-media-caption {
+  top: 14px;
+  right: 0;
+  bottom: auto;
 }
 
 .footer-brand .brand-logo {

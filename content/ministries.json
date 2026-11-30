@@ -11,7 +11,7 @@
       "name": "Teens Aflame Network Ministry (TANM)",
       "type": "Ministry",
       "summary": "A para-church ministry committed to raising teenagers consecrated unto the Lord.",
-      "body": "Established in 2011. Motto: Spreading the Light (Matthew 5:16). Mandate: Preserving the Generation Next.",
+      "body": "Established in 2011. Motto: Spreading the Light (Matthew 5:16). Mandate: Preserving the Generation Next. TANM programmes include Faith Seminar, Gospel Campaign, Gospel Crusade and Faith and Fire Conference.",
       "url": "https://t.me/TEENSAFLAME01"
     },
     {
@@ -39,8 +39,8 @@
     {
       "name": "Streams Enterprises",
       "type": "Platform",
-      "summary": "Creative services, project management, business support and real estate.",
-      "body": "",
+      "summary": "Business services across printing, real estate, project management, event planning and creative enterprise.",
+      "body": "Streams Enterprises supports ideas and organisations with practical business and creative services.",
       "url": "https://selar.co/m/Streams"
     },
     {
@@ -52,9 +52,9 @@
       "parent": "Streams Enterprises"
     },
     {
-      "name": "Streamscartoonnetwork TV",
+      "name": "Streams Bible Toons",
       "type": "Platform",
-      "summary": "A creative media and content platform.",
+      "summary": "Creative Bible stories and faith-based media.",
       "body": "",
       "url": "",
       "parent": "Utterance Studio"
@@ -79,6 +79,14 @@
       "summary": "Partner with Healings Erhuvwuigho Azuike Ministry to support its work of building people and preserving generations.",
       "body": "Secure partnership contributions are processed through Monnify.",
       "url": "https://monnify-payment-page.monnify.com/share/sRFyli"
+    },
+    {
+      "name": "Teens Memo",
+      "type": "Platform",
+      "summary": "Teen conversations, reminders and truths for becoming who you are meant to be.",
+      "body": "Short, clear and powerful reminders for teenagers.",
+      "url": "",
+      "parent": "Utterance Studio"
     }
   ]
 }

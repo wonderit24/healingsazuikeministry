@@ -4,37 +4,40 @@
       "title": "Teens Camp Meeting",
       "slug": "teens-camp-meeting",
       "programme": "Teens Camp Meeting",
-      "description": "A TANM gathering for teenagers, discipleship and fellowship.",
+      "description": "Teens Camp Meeting is a HEAM conference. TANM is connected through Healings’ role as its Visionary.",
       "date": "",
       "venue": "",
       "registrationUrl": "",
       "image": "",
       "highlights": "",
-      "published": false
+      "published": false,
+      "category": "HEAM Conferences"
     },
     {
       "title": "School Convergence",
       "slug": "school-convergence",
       "programme": "School Convergence",
-      "description": "A Teens Aflame Network school outreach and convergence programme.",
+      "description": "School Convergence is a HEAM conference. TANM is connected through Healings’ role as its Visionary.",
       "date": "",
       "venue": "",
       "registrationUrl": "",
       "image": "",
       "highlights": "",
-      "published": false
+      "published": false,
+      "category": "HEAM Conferences"
     },
     {
       "title": "Fire in His Bones",
       "slug": "fire-in-his-bones",
       "programme": "Fire in His Bones",
-      "description": "A ministry gathering in the Teens Aflame Network programme family.",
+      "description": "Fire in His Bones is a HEAM conference. TANM is connected through Healings’ role as its Visionary.",
       "date": "",
       "venue": "",
       "registrationUrl": "",
       "image": "",
       "highlights": "",
-      "published": false
+      "published": false,
+      "category": "HEAM Conferences"
     },
     {
       "title": "Other TANM programmes",
@@ -75,9 +78,9 @@
     {
       "title": "FFC",
       "slug": "ffc",
-      "programme": "Conference or workshop",
-      "category": "Conferences and workshops",
-      "description": "FFC is coming soon. Event details and registration information will be announced here.",
+      "programme": "Faith and Fire Conference",
+      "category": "Teens Aflame Network Ministry",
+      "description": "Faith and Fire Conference (FFC) is a Teens Aflame Network Ministry programme. Event details and registration information will be announced when confirmed.",
       "badge": "Coming soon",
       "date": "",
       "status": "upcoming",

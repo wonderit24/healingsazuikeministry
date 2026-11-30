@@ -116,7 +116,7 @@
   fetch('/content/site.json', { cache: 'no-cache' }).then((response) => response.ok ? response.json() : null).then((settings) => {
     if (settings?.fullName) document.querySelectorAll('.brand-logo').forEach((image) => { image.alt = settings.fullName; });
     if (settings?.roles) {
-      const roles = settings.roles.replace(/\s*\|\s*/g, ' · ').toUpperCase();
+      const roles = settings.roles.replace(/\s*\|\s*/g, ' · ');
       document.querySelectorAll('.brand-roles').forEach((label) => { label.textContent = roles; });
     }
     const configuredPayment = settings?.partnershipPaymentUrl;
@@ -129,5 +129,24 @@
       const frame = document.querySelector('[data-mentorship-form-frame]');
       if (frame) frame.src = `${configuredForm}${configuredForm.includes('?') ? '&' : '?'}embedded=true`;
     }
+  }).catch(() => {});
+
+  fetch('/content/events.json', { cache: 'no-cache' }).then((response) => response.ok ? response.json() : null).then((data) => {
+    (data?.events || []).filter((event) => event.published).forEach((event) => {
+      const card = [...document.querySelectorAll('.event-card')].find((item) => {
+        const link = item.querySelector('a[href*="page=event"]');
+        return link && new URL(link.href, location.href).searchParams.get('slug') === event.slug;
+      });
+      if (!card) return;
+      const badge = card.querySelector('.event-badge');
+      if (badge && event.badge) badge.textContent = event.badge;
+      if (event.category && !card.querySelector('[data-event-category-label]')) {
+        const label = document.createElement('span');
+        label.className = 'card-topline';
+        label.dataset.eventCategoryLabel = '';
+        label.textContent = event.category;
+        (card.querySelector('.event-cover') || card.querySelector('.event-badge'))?.before(label);
+      }
+    });
   }).catch(() => {});
 })();

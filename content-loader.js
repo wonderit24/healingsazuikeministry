@@ -90,7 +90,7 @@ function applySiteContent(content) {
   if (content.fullName) {
     document.querySelectorAll('.wordmark-name').forEach((item) => { item.firstChild.textContent = content.fullName.toUpperCase(); });
   }
-  if (content.roles) document.querySelectorAll('.wordmark-name small, .hero-home .eyebrow, .hero-media-caption span').forEach((item) => { item.textContent = content.roles.replace(/\s*\|\s*/g, ' · ').toUpperCase(); });
+  if (content.roles) document.querySelectorAll('.wordmark-name small, .hero-home .eyebrow, .hero-media-caption span').forEach((item) => { item.textContent = content.roles.replace(/\s*\|\s*/g, ' · '); });
   const homeParagraphs = document.querySelectorAll('.page-home .hero-description');
   if (content.homeIntroduction && homeParagraphs[0]) homeParagraphs[0].textContent = content.homeIntroduction;
   if (content.homeMission && homeParagraphs[1]) homeParagraphs[1].textContent = content.homeMission;
@@ -111,6 +111,16 @@ function applySiteContent(content) {
     if (label === 'MISSION' && content.mission) item.querySelector('p').textContent = content.mission;
   });
   const contactDetails = document.querySelector('.contact-details');
+  if (page === 'speaking' && content.publicEmail) {
+    const form = document.querySelector('[data-enquiry-form="speaking"]');
+    if (form && !form.querySelector('[data-direct-invitation-email]')) {
+      const email = document.createElement('p');
+      email.className = 'form-note';
+      email.dataset.directInvitationEmail = '';
+      email.innerHTML = `Prefer email? Send invitations to <a href="mailto:${encodeURIComponent(content.publicEmail)}">${escapeHTML(content.publicEmail)}</a>.`;
+      form.insertBefore(email, form.firstChild);
+    }
+  }
   if (contactDetails && (content.publicEmail || content.publicPhone)) {
     const note = contactDetails.querySelector('.notice');
     if (note) {
