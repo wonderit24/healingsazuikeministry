@@ -220,7 +220,7 @@ function applyEvents(data) {
     if (notice?.classList.contains('notice')) notice.hidden = true;
   }
   const empty = document.querySelector('#event-empty');
-  if (empty && events.length === 0) empty.hidden = true;
+  if (empty) empty.hidden = events.length > 0;
   if (page === 'event') {
     const slug = new URLSearchParams(location.search).get('slug');
     const item = events.find((entry) => slugify(entry.slug || entry.title) === slug);
