@@ -73,7 +73,8 @@ function bookCard(item, index) {
   const cover = safeImage(item.cover);
   const purchase = safeURL(item.purchaseUrl);
   const status = escapeHTML(item.status || 'Catalogue entry');
-  return `<article class="book-card" data-title="${escapeHTML(String(item.title || '').toLowerCase())}">${cover ? `<img class="book-cover" src="${cover}" alt="Cover of ${escapeHTML(item.title)}" loading="lazy">` : `<span class="book-index">${String(index + 1).padStart(2, '0')}</span>`}<h3>${escapeHTML(item.title)}</h3>${item.description ? `<p>${escapeHTML(item.description)}</p>` : '<p>Description and publication details to be confirmed.</p>'}${item.audience ? `<p class="book-audience">For: ${escapeHTML(item.audience)}</p>` : ''}<span class="content-status">${status}</span>${purchase ? `<a class="text-link" href="${purchase}" target="_blank" rel="noopener noreferrer">Purchase this title ↗</a>` : ''}</article>`;
+  const purchaseLabel = purchase && /selar\.co\/m\/Streams/i.test(purchase) ? 'Browse the Streams shop' : 'View this title';
+  return `<article class="book-card" data-title="${escapeHTML(String(item.title || '').toLowerCase())}">${cover ? `<img class="book-cover" src="${cover}" alt="Cover of ${escapeHTML(item.title)}" loading="lazy">` : `<span class="book-index">${String(index + 1).padStart(2, '0')}</span>`}<h3>${escapeHTML(item.title)}</h3>${item.description ? `<p>${escapeHTML(item.description)}</p>` : '<p>Description and publication details to be confirmed.</p>'}${item.audience ? `<p class="book-audience">For: ${escapeHTML(item.audience)}</p>` : ''}<span class="content-status">${status}</span>${purchase ? `<a class="text-link" href="${purchase}" target="_blank" rel="noopener noreferrer">${purchaseLabel} ↗</a>` : ''}</article>`;
 }
 
 function mediaCard(item, index) {

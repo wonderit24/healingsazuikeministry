@@ -134,8 +134,8 @@ collections:
             fields:
               - { label: Title, name: title, widget: string }
               - { label: URL slug, name: slug, widget: string }
-              - { label: Programme, name: programme, widget: select, options: [Teens Camp Meeting, School Convergence, Fire in His Bones, Other TANM programme, Speaking engagement, Conference or workshop] }
-              - { label: Event category, name: category, widget: select, options: [Teens Camp Meeting, School Convergence, Fire in His Bones, Other TANM programme, Speaking engagement, Conferences and workshops] }
+              - { label: Programme, name: programme, widget: select, options: [Teens Camp Meeting, School Convergence, Fire in His Bones, Faith and Fire Conference, Faith Seminar, Gospel Campaign, Gospel Crusade, Other TANM programme, Speaking engagement, Conference or workshop] }
+              - { label: Event category, name: category, widget: select, options: [HEAM Conferences, TANM programmes, Speaking engagements, Conferences and workshops] }
               - { label: Description, name: description, widget: text }
               - { label: Date, name: date, widget: datetime, time_format: false, required: false }
               - { label: Event status, name: status, widget: select, options: [upcoming, past, unconfirmed], required: false }

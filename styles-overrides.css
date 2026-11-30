@@ -101,9 +101,17 @@
 }
 
 .hero-media-caption {
+  z-index: 2;
   top: 14px;
   right: 0;
   bottom: auto;
+}
+
+.hero-stamp {
+  z-index: 1;
+  top: auto;
+  right: 18px;
+  bottom: 18px;
 }
 
 .footer-brand .brand-logo {

@@ -40,7 +40,7 @@ function enquiryForm(kind, fields = '') {
   return `<form class="contact-form enquiry-form" data-enquiry-form="${kind}">
     ${fields || `<div class="field"><label for="${kind}-name">Your name</label><input id="${kind}-name" name="name" autocomplete="name" required></div><div class="field"><label for="${kind}-email">Your email</label><input id="${kind}-email" name="email" type="email" autocomplete="email" required></div><div class="field full"><label for="${kind}-message">Your message</label><textarea id="${kind}-message" name="message" required></textarea></div>`}
     <label class="honeypot" aria-hidden="true">Leave this blank<input name="website" tabindex="-1" autocomplete="off"></label>
-    <button class="button-primary" type="submit">Send enquiry <span aria-hidden="true">→</span></button><p class="form-note">Your enquiry is sent securely when the owner’s email service is connected. You can also use the official connect page.</p><p class="form-feedback" data-form-feedback role="status" aria-live="polite"></p>
+    <button class="button-primary" type="submit">Send enquiry <span aria-hidden="true">→</span></button><p class="form-note">If the website email service is unavailable, write directly to <a href="mailto:healingseazuike@gmail.com">healingseazuike@gmail.com</a>.</p><p class="form-feedback" data-form-feedback role="status" aria-live="polite"></p>
     <a class="text-link" href="https://linktr.ee/HealingsE.Azuike" target="_blank" rel="noopener noreferrer">Open the official connect page ↗</a>
   </form>`;
 }
@@ -110,6 +110,13 @@ function eventPage(title, copy) {
 
 document.body.className = `page-${page}`;
 main.innerHTML = pages[page] || pages['not-found'];
+if (page === 'ministries') {
+  main.querySelectorAll('.event-card').forEach((eventCard) => {
+    const title = eventCard.querySelector('h3')?.textContent.trim();
+    const badge = eventCard.querySelector('.event-badge');
+    if (badge) badge.textContent = ['Teens Camp Meeting', 'School Convergence', 'Fire in His Bones'].includes(title) ? 'HEAM Conference' : 'TANM Programme';
+  });
+}
 if (page === 'home') {
   const platformSection = document.createElement('section');
   platformSection.className = 'section-wrap featured-platforms';
@@ -137,10 +144,15 @@ if (page === 'home') {
   }
 }
 if (page === 'tanm') {
-  const section = document.createElement('section');
-  section.className = 'section-wrap tanm-programmes';
-  section.innerHTML = `<div class="section-top"><div><div class="eyebrow">Teens Aflame Network Ministry</div><h2 class="section-heading">TANM <em>programmes.</em></h2></div><a class="text-link" href="?page=events">All gatherings →</a></div><div class="content-grid">${[['Faith Seminar','Teaching and conversations that strengthen faith.'],['Gospel Campaign','Outreach sharing the message of Jesus.'],['Gospel Crusade','Gatherings for gospel preaching and response.'],['Faith and Fire Conference','A TANM conference for faith, prayer and spiritual growth.']].map(([title,copy]) => card('TANM PROGRAMME', title, copy, '?page=events')).join('')}</div>`;
-  main.querySelector('.page-hero')?.insertAdjacentElement('afterend', section);
+  const programmeHeading = [...main.querySelectorAll('.section-divider')].find((heading) => heading.textContent.trim() === 'Programmes');
+  const programmeGrid = programmeHeading?.nextElementSibling;
+  const tanmProgrammes = [
+    ['Faith Seminar', 'Teaching and conversations that strengthen faith.'],
+    ['Gospel Campaign', 'Outreach sharing the message of Jesus.'],
+    ['Gospel Crusade', 'Gatherings for gospel preaching and response.'],
+    ['Faith and Fire Conference', 'A TANM conference for faith, prayer and spiritual growth.']
+  ];
+  if (programmeGrid?.classList.contains('content-grid')) programmeGrid.innerHTML = tanmProgrammes.map(([title, copy]) => card('TANM PROGRAMME', title, copy, '?page=events')).join('');
 }
 if (page === 'speaking') {
   const form = main.querySelector('[data-enquiry-form="speaking"]');
@@ -249,7 +261,7 @@ document.querySelectorAll('[data-enquiry-form]').forEach((form) => form.addEvent
     form.reset();
     feedback.textContent = 'Thank you. Your enquiry has been sent.';
   } catch (error) {
-    feedback.textContent = 'This form is awaiting the owner’s email-service setup. You can send your enquiry through the official connect page.';
+    feedback.innerHTML = 'The website email service is unavailable. Please email <a href="mailto:healingseazuike@gmail.com">healingseazuike@gmail.com</a> or use the <a href="https://linktr.ee/HealingsE.Azuike" target="_blank" rel="noopener noreferrer">official connect page</a>.';
   } finally {
     submit.disabled = false;
   }
