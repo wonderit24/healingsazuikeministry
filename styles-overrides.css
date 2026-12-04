@@ -81,6 +81,10 @@
   min-width: 0;
 }
 
+.contact-layout > div > .section-divider:first-child {
+  margin-top: 0;
+}
+
 .contact-form {
   width: min(100%, 680px);
   padding: clamp(20px, 2.5vw, 30px);
