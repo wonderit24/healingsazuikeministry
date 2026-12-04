@@ -6,6 +6,7 @@
 /* Keep every centered content region on the same desktop grid. */
 .hero-home,
 .section-wrap,
+.feature-inner,
 .page-shell,
 .footer-main,
 .footer-bottom {
@@ -60,12 +61,23 @@
   padding-left: max(calc((100vw - var(--wrap)) / 2), var(--page-gutter));
 }
 
+.announcement,
+.site-header {
+  padding-right: max(calc((100vw - var(--wrap)) / 2), var(--page-gutter));
+  padding-left: max(calc((100vw - var(--wrap)) / 2), var(--page-gutter));
+}
+
 .contact-layout {
   grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr);
   gap: clamp(24px, 4vw, 40px);
 }
 
 .contact-layout > div {
+  min-width: 0;
+}
+
+.contact-details,
+.contact-form {
   min-width: 0;
 }
 
