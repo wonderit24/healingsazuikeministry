@@ -91,7 +91,7 @@ function applySiteContent(content) {
   if (content.fullName) {
     document.querySelectorAll('.wordmark-name').forEach((item) => { item.firstChild.textContent = content.fullName.toUpperCase(); });
   }
-  if (content.roles) document.querySelectorAll('.wordmark-name small, .hero-home .eyebrow, .hero-media-caption span').forEach((item) => { item.textContent = content.roles.replace(/\s*\|\s*/g, ' · '); });
+  if (content.roles) document.querySelectorAll('.wordmark-name small, .hero-home .eyebrow').forEach((item) => { item.textContent = content.roles.replace(/\s*\|\s*/g, ' · '); });
   const homeParagraphs = document.querySelectorAll('.page-home .hero-description');
   if (content.homeIntroduction && homeParagraphs[0]) homeParagraphs[0].textContent = content.homeIntroduction;
   if (content.homeMission && homeParagraphs[1]) homeParagraphs[1].textContent = content.homeMission;
