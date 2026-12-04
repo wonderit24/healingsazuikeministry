@@ -10,6 +10,19 @@
 .footer-main,
 .footer-bottom {
   width: min(var(--wrap), calc(100% - 2 * var(--page-gutter)));
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* Keep section links inside the same content grid as their headings. */
+.section-top > div {
+  min-width: 0;
+}
+
+.section-top > .text-link {
+  flex: 0 0 auto;
+  max-width: 100%;
+  white-space: normal;
 }
 
 .hero-home {
