@@ -1,5 +1,6 @@
 const main = document.querySelector('#main');
-const requestedPage = new URLSearchParams(window.location.search).get('page') || 'home';
+const pathnamePage = window.location.pathname.replace(/^\/+|\/+$/g, '') || 'home';
+const requestedPage = new URLSearchParams(window.location.search).get('page') || pathnamePage;
 const routes = ['home', 'about', 'ministries', 'tanm', 'campus', 'heam', 'work', 'articles', 'article', 'media', 'events', 'event', 'custom', 'teens-camp-meeting', 'school-convergence', 'fire-in-his-bones', 'other-tanm', 'conferences', 'books', 'platforms', 'speaking', 'mentorship', 'testimonials', 'press', 'partnerships', 'contact'];
 const page = routes.includes(requestedPage) ? requestedPage : 'not-found';
 
