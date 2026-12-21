@@ -15,7 +15,7 @@
       "audience": "Parents and caregivers of teenagers",
       "cover": "/public/images/books/dear-teen-parents.jpg",
       "purchaseUrl": "https://selar.co/3o77v413k3",
-      "featured": false,
+      "featured": true,
       "status": "Published"
     },
     {
@@ -37,7 +37,7 @@
       "status": "Published"
     },
     {
-      "title": "Redefine",
+      "title": "Redefined",
       "description": "Listed in the Streams Enterprises store as Redefined.",
       "audience": "Readers seeking personal growth",
       "cover": "/public/images/books/redefined.jpg",

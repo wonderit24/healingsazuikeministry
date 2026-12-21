@@ -73,7 +73,7 @@ function bookCard(item, index) {
   const cover = safeImage(item.cover);
   const purchase = safeURL(item.purchaseUrl);
   const status = escapeHTML(item.status || 'Catalogue entry');
-  const purchaseLabel = purchase && /selar\.co\/m\/Streams/i.test(purchase) ? 'Browse the Streams shop' : 'View this title';
+  const purchaseLabel = purchase && /selar\.co\/m\/Streams/i.test(purchase) ? 'Browse the Streams shop' : 'Buy this book';
   return `<article class="book-card" data-title="${escapeHTML(String(item.title || '').toLowerCase())}">${cover ? `<img class="book-cover" src="${cover}" alt="Cover of ${escapeHTML(item.title)}" loading="lazy">` : `<span class="book-index">${String(index + 1).padStart(2, '0')}</span>`}<h3>${escapeHTML(item.title)}</h3>${item.description ? `<p>${escapeHTML(item.description)}</p>` : '<p>Description and publication details to be confirmed.</p>'}${item.audience ? `<p class="book-audience">For: ${escapeHTML(item.audience)}</p>` : ''}<span class="content-status">${status}</span>${purchase ? `<a class="text-link" href="${purchase}" target="_blank" rel="noopener noreferrer">${purchaseLabel} ↗</a>` : ''}</article>`;
 }
 
@@ -149,7 +149,7 @@ function applyBooks(data) {
   const books = data.books.filter((item) => item.title);
   const grid = document.querySelector('#book-grid');
   if (grid) grid.innerHTML = books.map(bookCard).join('');
-  const featuredGrid = [...document.querySelectorAll('.page-home .section-wrap')].find((section) => section.textContent.includes('Books & publications'))?.querySelector('.compact-grid');
+  const featuredGrid = document.querySelector('#home-featured-books') || [...document.querySelectorAll('.page-home .section-wrap')].find((section) => section.textContent.includes('Books & publications'))?.querySelector('.compact-grid');
   if (featuredGrid) {
     const featured = books.filter((item) => item.featured);
     featuredGrid.innerHTML = (featured.length ? featured : books).slice(0, 3).map(bookCard).join('');
@@ -185,6 +185,9 @@ function applyArticles(data) {
     const notice = categories.nextElementSibling;
     if (notice?.classList.contains('notice')) notice.hidden = true;
   }
+  const homeArticles = document.querySelector('#home-latest-articles');
+  const recentArticles = [...articles].sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0)).slice(0, 3);
+  if (homeArticles && recentArticles.length) homeArticles.innerHTML = `<div class="compact-grid">${recentArticles.map(articleCard).join('')}</div>`;
   const empty = document.querySelector('#main .notice');
   if (empty && page === 'articles' && articles.length) empty.hidden = true;
   if (page === 'article') {
@@ -219,6 +222,9 @@ function applyEvents(data) {
     const notice = grid.nextElementSibling?.nextElementSibling;
     if (notice?.classList.contains('notice')) notice.hidden = true;
   }
+  const homeEvents = document.querySelector('#home-upcoming-events');
+  const upcomingEvents = events.filter((item) => eventStatus(item) === 'upcoming').slice(0, 3);
+  if (homeEvents && upcomingEvents.length) homeEvents.innerHTML = upcomingEvents.map(eventCard).join('');
   const empty = document.querySelector('#event-empty');
   if (empty) empty.hidden = events.length > 0;
   if (page === 'event') {

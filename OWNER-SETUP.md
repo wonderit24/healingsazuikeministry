@@ -18,7 +18,13 @@ Newsletter subscriptions submit to `/api/newsletter`. Set `RESEND_API_KEY` and `
 
 ## MENTORSHIP responder access
 
-The public website uses the Google Forms responder URL from `mentorshipFormUrl` in `content/site.json`. The supplied `/edit` URL is for form owners. In Google Forms, enable responder access for the intended applicants, copy the responder URL ending in `/viewform`, and update `mentorshipFormUrl` if Google gives a different URL. The site cannot change Google account permissions.
+The Mentorship page currently offers direct email and Linktree contact because the supplied Google Forms responder URL returns `401 Unauthorized`. The `/edit` URL is for form owners. In Google Forms, enable responder access for the intended applicants, then open the responder link in a signed-out browser to confirm it works before sharing it. Replace `mentorshipFormUrl` in `content/site.json` with that confirmed public `/viewform` link. The site cannot change Google account permissions. Do not ask applicants to send sensitive personal information by ordinary email.
+
+The contact and invitation forms require `RESEND_API_KEY`, `HEAM_CONTACT_EMAIL`, and `HEAM_FROM_EMAIL` to deliver enquiries. Until those are configured in Vercel, the forms cannot submit online; the public email and Linktree remain available as fallbacks.
+
+## Streams bookshop
+
+The book catalogue at `content/books.json` uses product-specific Selar links and covers from the public Streams store where a matching title is listed. Add or update a title-specific `purchaseUrl` and cover only after confirming the product in the store. Books marked “Coming soon” remain unavailable for purchase until the store listing is published.
 
 ## Secure content editing
 
