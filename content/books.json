@@ -2,75 +2,84 @@
   "books": [
     {
       "title": "Scripted Life",
-      "description": "",
-      "audience": "",
-      "cover": "",
-      "purchaseUrl": "https://selar.co/m/Streams",
+      "description": "A published title by Healings E. Azuike, available through Streams Enterprises.",
+      "audience": "Readers seeking Christian and personal growth",
+      "cover": "/public/images/books/scripted-life.jpg",
+      "purchaseUrl": "https://selar.co/y37c3s7611",
       "featured": true,
-      "status": "To be confirmed"
+      "status": "Published"
+    },
+    {
+      "title": "Dear Teen Parents",
+      "description": "A resource for parents raising teenagers, published through Streams Enterprises.",
+      "audience": "Parents and caregivers of teenagers",
+      "cover": "/public/images/books/dear-teen-parents.jpg",
+      "purchaseUrl": "https://selar.co/3o77v413k3",
+      "featured": false,
+      "status": "Published"
+    },
+    {
+      "title": "Spiritually Social",
+      "description": "A faith and relationships resource by Healings E. Azuike.",
+      "audience": "Readers exploring faith and relationships",
+      "cover": "/public/images/books/spiritually-social.jpg",
+      "purchaseUrl": "https://selar.co/8d8q471384",
+      "featured": true,
+      "status": "Published"
     },
     {
       "title": "Dear Teenager",
-      "description": "",
-      "audience": "",
-      "cover": "",
-      "purchaseUrl": "",
+      "description": "A guide to navigating the teenage years.",
+      "audience": "Teenagers",
+      "cover": "/public/images/books/dear-teenager.jpg",
+      "purchaseUrl": "https://selar.co/71kt7k361f",
       "featured": false,
-      "status": "To be confirmed"
-    },
-    {
-      "title": "Dear Teens Parent",
-      "description": "",
-      "audience": "",
-      "cover": "",
-      "purchaseUrl": "https://selar.co/m/Streams",
-      "featured": true,
-      "status": "To be confirmed"
+      "status": "Published"
     },
     {
       "title": "Redefine",
-      "description": "",
-      "audience": "",
-      "cover": "",
-      "purchaseUrl": "",
+      "description": "Listed in the Streams Enterprises store as Redefined.",
+      "audience": "Readers seeking personal growth",
+      "cover": "/public/images/books/redefined.jpg",
+      "purchaseUrl": "https://selar.co/pbwzxg",
       "featured": false,
-      "status": "To be confirmed"
+      "status": "Published"
     },
     {
       "title": "A Sailing Ship",
-      "description": "",
+      "description": "A published title by Healings E. Azuike.",
       "audience": "",
-      "cover": "",
-      "purchaseUrl": "",
+      "cover": "/public/images/books/a-sailing-ship.jpg",
+      "purchaseUrl": "https://selar.co/11zv57",
       "featured": false,
-      "status": "To be confirmed"
+      "status": "Published"
     },
     {
       "title": "Out With It",
-      "description": "",
+      "description": "A published title by Healings E. Azuike.",
       "audience": "",
-      "cover": "",
-      "purchaseUrl": "",
+      "cover": "/public/images/books/out-with-it.jpg",
+      "purchaseUrl": "https://selar.co/jf6186",
       "featured": false,
-      "status": "To be confirmed"
+      "status": "Published"
     },
     {
       "title": "Not Alone",
-      "description": "",
+      "description": "A published title by Healings E. Azuike.",
       "audience": "",
-      "cover": "",
-      "purchaseUrl": "",
+      "cover": "/public/images/books/not-alone.jpg",
+      "purchaseUrl": "https://selar.co/w1137z",
       "featured": false,
-      "status": "To be confirmed"
+      "status": "Published"
     },
     {
       "title": "As I Am Reminded",
-      "description": "",
+      "description": "A published title by Healings E. Azuike.",
       "audience": "",
-      "cover": "",
-      "purchaseUrl": "https://selar.co/m/Streams",
-      "featured": true,
-      "status": "To be confirmed"
+      "cover": "/public/images/books/as-i-am-reminded.jpg",
+      "purchaseUrl": "https://selar.co/w7f71u",
+      "featured": false,
+      "status": "Published"
     },
     {
       "title": "The Balance of Life",

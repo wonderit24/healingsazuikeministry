@@ -164,6 +164,32 @@
   color: var(--white);
 }
 
+.book-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.book-card .book-cover {
+  display: block;
+  width: 100%;
+  height: clamp(210px, 25vw, 320px);
+  margin-bottom: 18px;
+  object-fit: contain;
+  object-position: center;
+  background: #f1eee8;
+}
+
+.book-card .content-status {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.book-card .text-link {
+  margin-top: 13px;
+}
+
 .hero-media {
   height: 500px;
   background: var(--paper);
