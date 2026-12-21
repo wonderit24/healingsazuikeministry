@@ -26,7 +26,6 @@ collections:
           - { label: Website tagline, name: tagline, widget: string }
           - { label: Roles shown with Healings’ name, name: roles, widget: string }
           - { label: Telegram audio messages URL, name: audioMessagesUrl, widget: string, required: false }
-          - { label: MENTORSHIP responder form URL, name: mentorshipFormUrl, widget: string, required: false }
           - { label: Monnify partnership payment URL, name: partnershipPaymentUrl, widget: string, required: false }
           - label: Explore menu links
             name: navigation

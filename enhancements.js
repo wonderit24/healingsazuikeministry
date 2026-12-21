@@ -85,12 +85,6 @@
     if (typeof configuredPayment === 'string' && configuredPayment.startsWith('https://')) {
       document.querySelectorAll('[data-partnership-payment-link]').forEach((link) => { link.href = configuredPayment; });
     }
-    const configuredForm = settings?.mentorshipFormUrl;
-    if (typeof configuredForm === 'string' && configuredForm.startsWith('https://')) {
-      document.querySelectorAll('[data-mentorship-form-link]').forEach((link) => { link.href = configuredForm; });
-      const frame = document.querySelector('[data-mentorship-form-frame]');
-      if (frame) frame.src = `${configuredForm}${configuredForm.includes('?') ? '&' : '?'}embedded=true`;
-    }
   }).catch(() => {});
 
   fetch('/content/events.json', { cache: 'no-cache' }).then((response) => response.ok ? response.json() : null).then((data) => {
